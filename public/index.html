@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KGFG - Kids Got Fun Growing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <img src="https://via.placeholder.com/120x120/6C63FF/FFFFFF?text=KGFG" alt="KGFG Logo" class="logo">
+            <h1>Welcome to KGFG!</h1>
+            <p>Kids Got Fun Growing</p>
+            <div id="login-error" class="error-message" style="display: none;"></div>
+            <button class="btn btn-primary sso-btn" onclick="login()">
+                Login Through Your School Portal
+            </button>
+        </div>
+    </div>
+
+    <!-- Homepage -->
+    <div id="homepage" class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="profile-mini" onclick="showProfile()">
+                <div class="avatar">
+                    <img src="https://via.placeholder.com/40x40?text=ME" alt="Profile" id="header-avatar">
+                </div>
+                <span id="header-name">Student</span>
+            </div>
+            <div class="header-title">
+                <h1>KGFG</h1>
+            </div>
+            <button class="btn btn-small" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Class Info -->
+            <section class="class-info">
+                <h2 id="class-name">Loading...</h2>
+            </section>
+
+            <!-- Progress Bar Section -->
+            <section class="progress-section" onclick="showMilestones()">
+                <h3>School Reading Goal</h3>
+                <div class="goal-text">
+                    <span id="minutes-read">0</span> / <span id="goal-minutes">50,000</span> minutes read - <span id="percent-complete">0</span>% complete
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    <div class="milestone-marker" style="left: 25%">25%</div>
+                    <div class="milestone-marker" style="left: 50%">50%</div>
+                    <div class="milestone-marker" style="left: 75%">75%</div>
+                </div>
+                <p class="tap-hint">Tap to see milestones!</p>
+            </section>
+
+            <!-- Reading Challenges -->
+            <section class="challenges-section">
+                <h3>Reading Challenges</h3>
+                <div class="challenges-grid" id="challenges-grid">
+                    <!-- Challenges loaded dynamically -->
+                    <div class="loading-placeholder">Loading challenges...</div>
+                </div>
+            </section>
+
+            <!-- Leaderboard -->
+            <section class="leaderboard-section">
+                <h3>Class Leaderboard</h3>
+                <div class="leaderboard-tabs">
+                    <button class="tab active" data-type="class" onclick="switchLeaderboard('class')">My Class</button>
+                    <button class="tab" data-type="grade" onclick="switchLeaderboard('grade')">My Grade</button>
+                    <button class="tab" data-type="school" onclick="switchLeaderboard('school')">School</button>
+                </div>
+                <div class="leaderboard-list" id="leaderboard">
+                    <div class="loading-placeholder">Loading leaderboard...</div>
+                </div>
+                <button class="btn btn-small refresh-btn" onclick="refreshLeaderboard()">Refresh</button>
+            </section>
+
+            <!-- Log Reading Button -->
+            <button class="btn btn-primary log-reading-btn" onclick="showLogReading()">
+                Log My Reading
+            </button>
+        </main>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="page">
+        <header class="header">
+            <button class="btn btn-small" onclick="goHome()">Back</button>
+            <h1>My Profile</h1>
+            <div></div>
+        </header>
+        <main class="profile-content">
+            <div class="profile-header">
+                <div class="profile-avatar-large" onclick="changeAvatar()">
+                    <img src="https://via.placeholder.com/100x100?text=ME" alt="Profile" id="profile-avatar">
+                    <span class="change-hint">Tap to change!</span>
+                </div>
+                <h2 id="profile-name">Student Name</h2>
+                <p id="profile-grade">Grade</p>
+                <p id="profile-school">School</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-minutes">0</span>
+                    <span class="stat-label">Minutes Read</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-books">0</span>
+                    <span class="stat-label">Books Read</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-badges">0</span>
+                    <span class="stat-label">Badges Won</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-rewards">0</span>
+                    <span class="stat-label">Rewards Earned</span>
+                </div>
+            </div>
+            <div class="profile-tabs">
+                <button class="tab active">Book Reviews</button>
+                <button class="tab">Titles</button>
+                <button class="tab">More Data</button>
+            </div>
+            <div class="badges-section">
+                <h3>My Badges</h3>
+                <div class="badges-grid" id="badges-grid">
+                    <!-- Badges loaded dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Log Reading Page -->
+    <div id="log-reading-page" class="page">
+        <header class="header">
+            <button class="btn btn-small" onclick="goHome()">Back</button>
+            <h1>Log Reading</h1>
+            <div></div>
+        </header>
+        <main class="log-reading-content">
+            <!-- Book Search -->
+            <div id="book-search-section">
+                <h3>Find Your Book</h3>
+                <div class="search-box">
+                    <input type="text" id="book-search" placeholder="Search by title or ISBN...">
+                    <button class="btn btn-primary" onclick="searchBooks()">Search</button>
+                </div>
+                <div class="book-results" id="book-results">
+                    <!-- Results will appear here -->
+                </div>
+            </div>
+
+            <!-- Book Selected -->
+            <div id="book-selected-section" style="display: none;">
+                <div class="selected-book">
+                    <img src="" alt="Book Cover" id="selected-book-cover">
+                    <div class="book-info">
+                        <h3 id="selected-book-title">Book Title</h3>
+                        <p id="selected-book-author">Author Name</p>
+                    </div>
+                </div>
+
+                <div class="log-form">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="reading-date" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Minutes Read</label>
+                        <input type="number" id="minutes-input" placeholder="Enter minutes" min="1" max="480">
+                    </div>
+
+                    <div class="timer-section">
+                        <p>Or use the timer:</p>
+                        <div class="timer-display" id="timer-display">00:00:00</div>
+                        <div class="timer-buttons">
+                            <button class="btn btn-secondary" id="timer-btn" onclick="toggleTimer()">Start Timer</button>
+                            <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div id="log-error" class="error-message" style="display: none;"></div>
+                    <button class="btn btn-primary done-btn" onclick="submitReading()">Done!</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Challenge Details Page -->
+    <div id="challenge-page" class="page">
+        <header class="header challenge-header">
+            <button class="btn btn-small" onclick="goHome()">Back</button>
+            <h1 id="challenge-title">Challenge</h1>
+            <div></div>
+        </header>
+        <main class="challenge-content">
+            <div class="challenge-hero">
+                <img src="" alt="Challenge" id="challenge-image">
+            </div>
+            <div class="challenge-details">
+                <p class="challenge-dates" id="challenge-dates">Loading...</p>
+                <p class="challenge-description" id="challenge-description">
+                    Loading challenge details...
+                </p>
+                <div class="challenge-main-progress">
+                    <h4>Your Progress</h4>
+                    <div class="big-progress-bar">
+                        <div class="big-progress-fill" id="challenge-progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="challenge-progress-text">0 / 0</p>
+                </div>
+                <div class="challenge-badges">
+                    <h4>Badges</h4>
+                    <div class="badges-list" id="challenge-badges-list">
+                        <!-- Badges loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Milestones Modal -->
+    <div id="milestones-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeMilestones()">&times;</button>
+            <h2>School Milestones</h2>
+            <div class="milestones-timeline" id="milestones-timeline">
+                <!-- Milestones loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Selection Modal -->
+    <div id="avatar-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeAvatarModal()">&times;</button>
+            <h2>Choose Your Avatar</h2>
+            <div class="avatar-grid">
+                <div class="avatar-option" onclick="selectAvatar('cat')">
+                    <img src="https://via.placeholder.com/60x60/FF6B6B/FFFFFF?text=Cat" alt="Cat">
+                </div>
+                <div class="avatar-option" onclick="selectAvatar('dog')">
+                    <img src="https://via.placeholder.com/60x60/4ECDC4/FFFFFF?text=Dog" alt="Dog">
+                </div>
+                <div class="avatar-option" onclick="selectAvatar('owl')">
+                    <img src="https://via.placeholder.com/60x60/6C63FF/FFFFFF?text=Owl" alt="Owl">
+                </div>
+                <div class="avatar-option" onclick="selectAvatar('rabbit')">
+                    <img src="https://via.placeholder.com/60x60/FFE66D/333333?text=Bunny" alt="Rabbit">
+                </div>
+                <div class="avatar-option" onclick="selectAvatar('bear')">
+                    <img src="https://via.placeholder.com/60x60/A0522D/FFFFFF?text=Bear" alt="Bear">
+                </div>
+                <div class="avatar-option" onclick="selectAvatar('fox')">
+                    <img src="https://via.placeholder.com/60x60/FF8C00/FFFFFF?text=Fox" alt="Fox">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="celebration-modal" class="modal celebration">
+        <div class="modal-content celebration-content">
+            <div class="confetti"></div>
+            <h2>Congratulations!</h2>
+            <p id="celebration-message">You earned a badge!</p>
+            <p class="reward-message" id="reward-message" style="display: none;">Please see your teacher to get your prize!</p>
+            <button class="btn btn-primary" onclick="closeCelebration()">Awesome!</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

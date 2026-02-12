@@ -1,0 +1,16 @@
+{
+  "name": "kgfg-prototype",
+  "version": "1.0.0",
+  "description": "KGFG Reading App Prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "init-db": "node database/init.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
